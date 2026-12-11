@@ -201,6 +201,21 @@ export const allPromptTemplates = promptTemplateCategories.flatMap(
 );
 
 /**
+ * A short, curated selection of templates shown in the compact landing-page
+ * composer.
+ */
+export const featuredPromptTemplates = [
+  "SaaS Landing",
+  "Portfolio",
+  "Kanban Board",
+  "Notes App",
+  "Invoice Generator",
+  "Quiz App",
+]
+  .map((label) => allPromptTemplates.find((template) => template.label === label))
+  .filter((template): template is PromptTemplate => Boolean(template));
+
+/**
  * Pick a random prompt template from {@link allPromptTemplates}.
  *
  * @returns A randomly selected {@link PromptTemplate}.

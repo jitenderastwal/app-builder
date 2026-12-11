@@ -1,4 +1,4 @@
-"use server";
+import "server-only";
 
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { prisma } from "@/lib/db";
