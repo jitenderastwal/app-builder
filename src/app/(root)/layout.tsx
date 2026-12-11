@@ -1,7 +1,9 @@
+import { Suspense } from "react";
 import { onBoardUser } from "@/features/auth/actions";
+import Loading from "./loading";
 
 
-export default async function RootGroupLayout({
+async function OnboardUser({
     children,
 }: Readonly<{
     children: React.ReactNode;
@@ -9,4 +11,16 @@ export default async function RootGroupLayout({
     await onBoardUser();
 
     return children
+}
+
+export default function RootGroupLayout({
+    children,
+}: Readonly<{
+    children: React.ReactNode;
+}>) {
+    return (
+        <Suspense fallback={<Loading />}>
+            <OnboardUser>{children}</OnboardUser>
+        </Suspense>
+    );
 }

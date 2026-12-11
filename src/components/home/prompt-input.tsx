@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useAuth } from "@clerk/nextjs";
 import { ArrowUp, ChevronDown, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -15,17 +16,27 @@ import {
 import { Spinner } from "@/components/ui/spinner";
 
 import {
+  featuredPromptTemplates,
   getRandomPromptTemplate,
   promptTemplateCategories,
 } from "@/components/home/prompt-templates";
 import { useCreateProject } from "@/features/projects/hooks/projects";
 
-export function PromptInput() {
+export function PromptInput({ compact = false }: { compact?: boolean }) {
   const [prompt, setPrompt] = useState("");
   const router = useRouter();
+  const { isSignedIn } = useAuth();
   const { mutate: createProject, isPending } = useCreateProject();
 
   function handleSubmit() {
+    if (!prompt.trim()) return;
+
+    // Visitors can try the composer before signing up; send them to auth first.
+    if (!isSignedIn) {
+      router.push("/sign-in");
+      return;
+    }
+
     createProject(prompt, {
       onSuccess: (project) => {
         router.push(`/projects/${project.id}`);
@@ -58,7 +69,11 @@ export function PromptInput() {
         <InputGroupTextarea
           value={prompt}
           onChange={(event) => setPrompt(event.target.value)}
-          placeholder="Ask chai0 to build..."
+          placeholder={
+            compact
+              ? "Describe the website you want to build…"
+              : "Ask chai0 to build..."
+          }
           rows={4}
           // disabled={isPending}
           className="min-h-24 px-4 pt-4 text-sm"
@@ -90,7 +105,10 @@ export function PromptInput() {
       </InputGroup>
 
       <div className="flex w-full flex-col gap-5 text-left">
-        {promptTemplateCategories.map((category) => (
+        {(compact
+          ? [{ name: "Popular", templates: featuredPromptTemplates }]
+          : promptTemplateCategories
+        ).map((category) => (
           <div key={category.name} className="flex flex-col gap-2">
             <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
               {category.name}

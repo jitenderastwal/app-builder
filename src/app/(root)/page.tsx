@@ -1,32 +1,51 @@
+import { Show } from "@clerk/nextjs";
 import { GlassNavbar } from "@/components/home/glass-navbar";
 import { HomeBackground } from "@/components/home/home-background";
-// import { ProjectGrid } from "@/components/home/project-grid";
-import { PromptInput } from "@/components/home/prompt-input";
 import { ProjectGrid } from "@/features/projects/components/project-grid";
+import { Hero } from "@/components/home/landing/hero";
+import { Product } from "@/components/home/landing/product";
+import { Features } from "@/components/home/landing/features";
+import { Showcase } from "@/components/home/landing/showcase";
+import { HowItWorks } from "@/components/home/landing/how-it-works";
+import { Audience } from "@/components/home/landing/audience";
+import { Testimonials } from "@/components/home/landing/testimonials";
+import { Pricing } from "@/components/home/landing/pricing";
+import { Faq } from "@/components/home/landing/faq";
+import { FinalCta } from "@/components/home/landing/final-cta";
+import { LandingFooter } from "@/components/home/landing/footer";
 
 /**
- * Home (dashboard) page.
+ * Public marketing home page.
  *
- * Renders the decorative background, the glass navbar, the main prompt input for
- * starting a new build, and the grid of the user's existing projects.
+ * Explains what chai0 is and who it's for, then walks through the product with
+ * a working prompt composer, feature breakdown, preview/code showcase, pricing,
+ * and FAQ. Signed-in visitors also see their existing projects under the hero.
  */
 export default function Home() {
   return (
     <div className="relative flex min-h-full flex-1 flex-col overflow-hidden">
       <HomeBackground />
       <GlassNavbar />
-      <main className="flex flex-1 flex-col items-center px-4 pb-16 pt-28">
-        <div className="flex w-full max-w-3xl flex-col items-center gap-8 text-center">
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            What do you want to create?
-          </h1>
-          <PromptInput />
-        </div>
+      <main className="flex flex-1 flex-col">
+        <Hero />
 
-        <div className="mt-16 w-full max-w-5xl">
-          <ProjectGrid />
-        </div>
+        <Show when="signed-in">
+          <div className="mx-auto w-full max-w-5xl px-6 empty:hidden">
+            <ProjectGrid />
+          </div>
+        </Show>
+
+        <Product />
+        <Features />
+        <Showcase />
+        <HowItWorks />
+        <Audience />
+        <Testimonials />
+        <Pricing />
+        <Faq />
+        <FinalCta />
       </main>
+      <LandingFooter />
     </div>
   );
 }
