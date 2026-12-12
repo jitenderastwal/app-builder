@@ -17,7 +17,7 @@ import { LandingFooter } from "@/components/home/landing/footer";
 /**
  * Public marketing home page.
  *
- * Explains what chai0 is and who it's for, then walks through the product with
+ * Explains what Appbuilder is and who it's for, then walks through the product with
  * a working prompt composer, feature breakdown, preview/code showcase, pricing,
  * and FAQ. Signed-in visitors also see their existing projects under the hero.
  */

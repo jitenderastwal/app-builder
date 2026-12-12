@@ -10,27 +10,27 @@ const FAQS = [
   {
     question: "Do I need to know how to code?",
     answer:
-      "No. Describe the site you want in plain English and chai0 handles the structure, styling, and implementation. If you do write code, every file is open for you to inspect, edit, or export at any time.",
+      "No. Describe the site you want in plain English and Appbuilder handles the structure, styling, and implementation. If you do write code, every file is open for you to inspect, edit, or export at any time.",
   },
   {
-    question: "What can I build with chai0?",
+    question: "What can I build with Appbuilder?",
     answer:
       "Marketing sites, landing pages, portfolios, waitlists, dashboards, internal tools, and interactive prototypes — anything that fits a modern Next.js app. You get a working site, not a static picture of one.",
   },
   {
-    question: "Who is chai0 for?",
+    question: "Who is Appbuilder for?",
     answer:
       "Founders and small teams who need a credible site fast, designers who want interactive concepts, developers who would rather skip the scaffolding, and agencies that need to ship more client work per month.",
   },
   {
     question: "Do I own what I build?",
     answer:
-      "Yes. Projects live in your workspace, every file is visible, and you can take the code with you. chai0 is a faster way to build — not a place your work gets locked in.",
+      "Yes. Projects live in your workspace, every file is visible, and you can take the code with you. Appbuilder is a faster way to build — not a place your work gets locked in.",
   },
   {
     question: "How is this different from a website template?",
     answer:
-      "A template gives you a layout and asks you to bend it. chai0 generates the page around your content and keeps editing the real codebase as you request changes — so the result is specific to you and still easy to iterate.",
+      "A template gives you a layout and asks you to bend it. Appbuilder generates the page around your content and keeps editing the real codebase as you request changes — so the result is specific to you and still easy to iterate.",
   },
   {
     question: "Can I keep improving a site after the first version?",
@@ -48,7 +48,7 @@ export function Faq() {
       <SectionHeading
         eyebrow="FAQ"
         title="Questions, answered"
-        description="Still curious? Start a free project — it's the fastest way to see what chai0 can do."
+        description="Still curious? Start a free project — it's the fastest way to see what Appbuilder can do."
       />
 
       <Accordion

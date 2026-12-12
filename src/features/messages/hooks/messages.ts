@@ -28,9 +28,8 @@ export const prefetchMessages = async (
 /**
  * React Query hook that loads and live-polls a project's messages.
  *
- * Polls every 5s while there are messages (to surface agent responses as they
- * arrive) and stops polling when the list is empty. Disabled without a
- * `projectId`.
+ * Polls every 3s only while the newest message is from the user, i.e. while
+ * the agent is still working on a reply. Disabled without a `projectId`.
  *
  * @param projectId - The project whose messages to fetch.
  */
@@ -40,7 +39,9 @@ export const useGetMessages = (projectId: string) => {
     queryFn: () => getMessages(projectId),
     staleTime: 10_000,
     refetchInterval: (query) => {
-      return query.state.data?.length ? 5000 : false;
+      const messages = query.state.data;
+      const lastMessage = messages?.[messages.length - 1];
+      return lastMessage?.role === "USER" ? 3000 : false;
     },
     enabled: Boolean(projectId),
   });

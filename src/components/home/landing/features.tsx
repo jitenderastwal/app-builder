@@ -13,7 +13,7 @@ const FEATURES = [
     icon: Sparkles,
     title: "Prompt to a full site",
     description:
-      "Describe pages, sections, and flows in plain English. chai0 writes real components and content — not a mockup that dies on contact with a browser.",
+      "Describe pages, sections, and flows in plain English. Appbuilder writes real components and content — not a mockup that dies on contact with a browser.",
   },
   {
     icon: MonitorSmartphone,
@@ -25,7 +25,7 @@ const FEATURES = [
     icon: MessagesSquare,
     title: "Iterate in conversation",
     description:
-      "Ask for a new section, a tighter layout, or a different tone. chai0 edits the actual files in your project so revisions never drift from the build.",
+      "Ask for a new section, a tighter layout, or a different tone. Appbuilder edits the actual files in your project so revisions never drift from the build.",
   },
   {
     icon: LayoutTemplate,

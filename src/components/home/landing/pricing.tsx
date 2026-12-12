@@ -35,7 +35,7 @@ const PLANS = [
     featured: true,
     features: [
       "Unlimited projects",
-      "chai0 Max — faster, smarter builds",
+      "Appbuilder Max — faster, smarter builds",
       "Priority build queue",
       "Advanced templates and sections",
       "Export and share anytime",
@@ -123,7 +123,7 @@ export function Pricing() {
                 </h3>
                 {plan.featured ? (
                   <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-primary dark:text-red-400">
-                    chai0 Max
+                    Appbuilder Max
                   </span>
                 ) : null}
               </div>

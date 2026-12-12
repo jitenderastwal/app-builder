@@ -39,12 +39,12 @@ export function Hero() {
       <h1 className="mt-6 max-w-4xl text-balance text-4xl font-semibold tracking-tight sm:text-5xl md:text-6xl">
         Describe your website.
         <span className="mt-1 block text-primary dark:text-red-400">
-          chai0 builds it.
+          Appbuilder builds it.
         </span>
       </h1>
 
       <p className="mt-6 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
-        chai0 turns plain English into a live, responsive website — complete with
+        Appbuilder turns plain English into a live, responsive website — complete with
         production-grade Next.js code. Describe it, watch it build, refine it in
         chat, and keep every file.
       </p>
@@ -78,7 +78,7 @@ export function Hero() {
           </span>
           <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <span className="size-1.5 animate-pulse rounded-full bg-primary dark:bg-red-400" />
-            chai0 is ready
+            Appbuilder is ready
           </span>
         </div>
         <PromptInput compact />

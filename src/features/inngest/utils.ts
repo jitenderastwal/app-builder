@@ -1,80 +1,32 @@
-import type { AgentResult } from "@inngest/agent-kit";
 import { Sandbox } from "@e2b/code-interpreter";
+import { createOpenRouter } from "@openrouter/ai-sdk-provider";
 
-export interface CodeAgentState {
-  sandboxId: string;
-  summary: string;
-  files: Record<string, string>;
-}
+/** Model that writes the code (any tool-capable OpenRouter model id). */
+export const CODE_MODEL = process.env.OPENROUTER_CODE_MODEL || "anthropic/claude-sonnet-5.5";
 
-function textFromMessage(
-  message: AgentResult["output"][number]
-): string | undefined {
-  if (message.type !== "text") {
-    return undefined;
-  }
+/** Cheap model for the fragment title and the reply shown in chat. */
+export const TEXT_MODEL = process.env.OPENROUTER_TEXT_MODEL || "anthropic/claude-haiku-5.5";
 
-  if (Array.isArray(message.content)) {
-    return message.content
-      .map((part) => (typeof part === "string" ? part : part.text ?? ""))
-      .join("");
-  }
+let openrouterClient: ReturnType<typeof createOpenRouter> | undefined;
 
-  return message.content;
-}
-
-/**
- * Extract the text of the most recent assistant message from an agent result.
- */
-export function lastAssistantTextMessageContent(
-  result: AgentResult
-): string | undefined {
-  for (let i = result.output.length - 1; i >= 0; i--) {
-    const message = result.output[i];
-    if (message.role !== "assistant") {
-      continue;
+/** OpenRouter provider for the Vercel AI SDK, created on first use. */
+export function openrouter(modelId: string) {
+  if (!openrouterClient) {
+    const apiKey = process.env.OPENROUTER_API_KEY;
+    if (!apiKey) {
+      throw new Error("OPENROUTER_API_KEY is not set");
     }
-
-    const text = textFromMessage(message);
-    if (text !== undefined) {
-      return text;
-    }
+    openrouterClient = createOpenRouter({ apiKey, appName: "Appbuilder" });
   }
-
-  return undefined;
+  return openrouterClient(modelId);
 }
 
-/** Plain text from agent output, with a fallback when nothing is found. */
-export function agentOutputText(
-  output: AgentResult["output"],
-  fallback: string
-): string {
-  return lastAssistantTextMessageContent({ output } as AgentResult) ?? fallback;
-}
-
-/** Save `<task_summary>` from the agent's latest reply into network state. */
-export function captureTaskSummary(
-  result: AgentResult,
-  network?: { state: { data: { summary?: string } } }
-) {
-  const text = lastAssistantTextMessageContent(result);
-  if (text?.includes("<task_summary>") && network) {
-    network.state.data.summary = text;
-  }
+/** Pull the `<task_summary>…</task_summary>` block out of the agent's text. */
+export function extractTaskSummary(text: string): string | undefined {
+  const match = text.match(/<task_summary>[\s\S]*?<\/task_summary>/);
+  return match?.[0];
 }
 
 export async function connectSandbox(sandboxId: string) {
   return Sandbox.connect(sandboxId);
 }
-
-
-// export function lastAssistantTextMessageContent(result){
-//   const lastAssistantTextMessageIndex = result.output.findLastIndex(
-//       (message) => message.role === "assistant"
-//   )
-
-//   const message = result.output[lastAssistantTextMessageIndex] 
-
-
-//   return message?.content ? typeof message.content === "string" ? message.content : message.content.map((c)=>c.text).join("") : undefined
-// }   

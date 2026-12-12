@@ -11,7 +11,7 @@ const TESTIMONIALS = [
   },
   {
     quote:
-      "I use chai0 for first-round concepts. Clients click through a real site instead of squinting at a static mockup — projects move faster.",
+      "I use Appbuilder for first-round concepts. Clients click through a real site instead of squinting at a static mockup — projects move faster.",
     name: "Daniel Okafor",
     role: "Product Designer",
     initials: "DO",
@@ -34,7 +34,7 @@ export function Testimonials() {
       <SectionHeading
         eyebrow="Loved by builders"
         title="For people who would rather be shipping"
-        description="Designers, developers, and founders use chai0 to get to a real website without the usual setup tax."
+        description="Designers, developers, and founders use Appbuilder to get to a real website without the usual setup tax."
       />
 
       <div className="mt-12 grid gap-4 md:grid-cols-3">

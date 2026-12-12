@@ -3,7 +3,7 @@
 import { Show, UserButton } from "@clerk/nextjs";
 import Link from "next/link";
 import { Menu } from "lucide-react";
-import { Chai0Logo } from "@/components/brand/chai0-logo";
+import { AppbuilderLogo } from "@/components/brand/appbuilder-logo";
 import { Button } from "@/components/ui/button";
 import { ModeToggle } from "@/components/ui/mode-toggle";
 import {
@@ -33,8 +33,8 @@ export function GlassNavbar() {
   return (
     <header className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4">
       <nav className="pointer-events-auto flex h-14 w-full max-w-5xl items-center justify-between gap-2 rounded-full border border-border/50 bg-background/70 px-3 shadow-sm backdrop-blur-xl supports-backdrop-filter:bg-background/50 sm:px-4">
-        <Link href="/" className="flex shrink-0 items-center" aria-label="chai0 home">
-          <Chai0Logo className="gap-2" />
+        <Link href="/" className="flex shrink-0 items-center" aria-label="Appbuilder home">
+          <AppbuilderLogo className="gap-2" />
         </Link>
 
         <div className="hidden items-center gap-0.5 md:flex">

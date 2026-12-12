@@ -106,7 +106,7 @@ export function Showcase() {
     <Section id="showcase">
       <SectionHeading
         eyebrow="Preview & code"
-        title="See what chai0 builds — and the code behind it."
+        title="See what Appbuilder builds — and the code behind it."
         description="Every project opens with a live preview and a complete file tree. Inspect it, copy it, or keep iterating. No black box."
       />
 
@@ -119,7 +119,7 @@ export function Showcase() {
           </div>
           <div className="mx-auto hidden max-w-xs flex-1 items-center justify-center gap-2 rounded-full border border-border/50 bg-background/50 px-3 py-1 text-[11px] text-muted-foreground sm:flex">
             <Lock className="size-3" />
-            preview.chai0.dev/aurora
+            preview.appbuilder.dev/aurora
           </div>
           <Badge
             variant="secondary"

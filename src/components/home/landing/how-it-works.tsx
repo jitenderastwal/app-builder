@@ -7,14 +7,14 @@ const STEPS = [
     icon: MessageSquareText,
     title: "Describe your idea",
     description:
-      "Tell chai0 what you're building, who it's for, and the feel you want. Pick a starter template if you'd rather begin with a proven layout.",
+      "Tell Appbuilder what you're building, who it's for, and the feel you want. Pick a starter template if you'd rather begin with a proven layout.",
   },
   {
     number: "02",
     icon: Wand2,
     title: "Watch it build",
     description:
-      "chai0 plans the sections, writes the components, and streams a live, interactive preview in seconds — all inside a secure sandbox.",
+      "Appbuilder plans the sections, writes the components, and streams a live, interactive preview in seconds — all inside a secure sandbox.",
   },
   {
     number: "03",

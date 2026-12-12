@@ -42,7 +42,7 @@ export function Audience() {
       <SectionHeading
         eyebrow="Who it's for"
         title="Built for people with an idea and a deadline"
-        description="Whether you're validating a startup, pitching a client, or prototyping a feature, chai0 gets you to something real faster."
+        description="Whether you're validating a startup, pitching a client, or prototyping a feature, Appbuilder gets you to something real faster."
       />
 
       <div className="mt-12 grid gap-4 md:grid-cols-2">

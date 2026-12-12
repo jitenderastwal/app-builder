@@ -21,18 +21,18 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "chai0 — Describe your website. We build it.",
-    template: "%s · chai0",
+    default: "Appbuilder — Describe your website. We build it.",
+    template: "%s · Appbuilder",
   },
   description:
-    "chai0 is an AI website builder that turns plain English into a live, responsive Next.js site — with production-grade code you can preview, refine, and keep.",
-  applicationName: "chai0",
+    "Appbuilder is an AI website builder that turns plain English into a live, responsive Next.js site — with production-grade code you can preview, refine, and keep.",
+  applicationName: "Appbuilder",
   keywords: [
     "AI website builder",
     "AI site builder",
     "Next.js builder",
     "prompt to website",
-    "chai0",
+    "Appbuilder",
   ],
 };
 

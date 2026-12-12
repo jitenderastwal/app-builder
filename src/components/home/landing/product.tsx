@@ -1,5 +1,5 @@
 import { Code2, Eye, Sparkles } from "lucide-react";
-import { Chai0Mark } from "@/components/brand/chai0-logo";
+import { AppbuilderMark } from "@/components/brand/appbuilder-logo";
 import { Badge } from "@/components/ui/badge";
 import { Section, SectionHeading } from "@/components/home/landing/section";
 
@@ -8,7 +8,7 @@ const PRINCIPLES = [
     icon: Sparkles,
     title: "Start from outcomes, not templates",
     description:
-      "Tell chai0 what the page needs to do. It plans the structure, copy, and components around your description instead of forcing you into a preset layout.",
+      "Tell Appbuilder what the page needs to do. It plans the structure, copy, and components around your description instead of forcing you into a preset layout.",
   },
   {
     icon: Eye,
@@ -25,7 +25,7 @@ const PRINCIPLES = [
 ];
 
 /**
- * "What is chai0" section: the core promise on the left, a realistic
+ * "What is Appbuilder" section: the core promise on the left, a realistic
  * build-in-progress conversation on the right.
  */
 export function Product() {
@@ -35,11 +35,11 @@ export function Product() {
         <div>
           <SectionHeading
             align="left"
-            eyebrow="Meet chai0"
+            eyebrow="Meet Appbuilder"
             title="Not a template. A builder that thinks in websites."
           />
           <p className="mt-5 max-w-xl text-pretty text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Most tools make you pick a template and bend it to your needs. chai0
+            Most tools make you pick a template and bend it to your needs. Appbuilder
             starts from your words and builds the page you actually described —
             layout, copy, components, and styling — in an isolated sandbox. Then
             you refine it conversationally, one message at a time.
@@ -78,11 +78,11 @@ export function Product() {
                 <span className="size-2 rounded-full bg-muted-foreground/30" />
               </div>
               <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-                <Chai0Mark className="h-3.5 w-auto" />
-                chai0
+                <AppbuilderMark className="h-3.5 w-auto" />
+                Appbuilder
               </div>
               <Badge variant="outline" className="h-5 text-[10px]">
-                chai0 Max
+                Appbuilder Max
               </Badge>
             </div>
 
@@ -94,7 +94,7 @@ export function Product() {
 
               <div className="flex gap-2.5">
                 <div className="flex size-7 shrink-0 items-center justify-center rounded-full border border-border/60 bg-background/80 text-foreground">
-                  <Chai0Mark className="h-3.5 w-auto" />
+                  <AppbuilderMark className="h-3.5 w-auto" />
                 </div>
                 <div className="max-w-[85%] space-y-3">
                   <p className="rounded-2xl rounded-tl-md bg-muted/60 px-3.5 py-2.5 text-xs leading-relaxed text-muted-foreground">

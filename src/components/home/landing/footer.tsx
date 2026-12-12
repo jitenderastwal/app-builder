@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Chai0Logo } from "@/components/brand/chai0-logo";
+import { AppbuilderLogo } from "@/components/brand/appbuilder-logo";
 import { Button } from "@/components/ui/button";
 
 const FOOTER_COLUMNS = [
@@ -40,8 +40,8 @@ export function LandingFooter() {
     <footer className="relative border-t border-border/60 bg-background/40 backdrop-blur-sm">
       <div className="mx-auto grid w-full max-w-6xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div className="max-w-xs">
-          <Link href="/" className="inline-flex items-center" aria-label="chai0 home">
-            <Chai0Logo />
+          <Link href="/" className="inline-flex items-center" aria-label="Appbuilder home">
+            <AppbuilderLogo />
           </Link>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
             The AI website builder for people who ship. Describe your site once
@@ -74,7 +74,7 @@ export function LandingFooter() {
       </div>
 
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 border-t border-border/40 px-6 py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-        <p>© 2026 chai0. All rights reserved.</p>
+        <p>© 2026 Appbuilder. All rights reserved.</p>
         <p>Made for people who ship.</p>
       </div>
     </footer>

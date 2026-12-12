@@ -6,13 +6,26 @@ import { generateSlug } from "random-word-slugs";
 import { prisma } from "@/lib/db";
 
 
-export const createProject = async (value: string) => {
+/** Longest prompt accepted from the client (matches the chat composer). */
+const MAX_PROMPT_LENGTH = 1000;
+
+export const createProject = async (input: string) => {
     const user = await getCurrentUser();
 
     if (!user) {
         return {
             error: "Unauthorized",
         }
+    }
+
+    const value = typeof input === "string" ? input.trim() : "";
+
+    if (!value) {
+        return { error: "Please describe what you want to build" };
+    }
+
+    if (value.length > MAX_PROMPT_LENGTH) {
+        return { error: `Prompt is too long (max ${MAX_PROMPT_LENGTH} characters)` };
     }
 
     try {

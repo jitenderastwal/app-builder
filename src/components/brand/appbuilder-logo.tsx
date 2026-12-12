@@ -1,24 +1,24 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Props for {@link Chai0Logo}.
+ * Props for {@link AppbuilderLogo}.
  *
  * @property className - Extra classes applied to the wrapper.
- * @property showWordmark - Whether to render the "chai0" text next to the mark.
+ * @property showWordmark - Whether to render the "Appbuilder" text next to the mark.
  */
-type Chai0LogoProps = {
+type AppbuilderLogoProps = {
   className?: string;
   showWordmark?: boolean;
 };
 
 /**
- * The standalone chai0 glyph (SVG mark) without the wordmark.
+ * The standalone Appbuilder glyph (SVG mark) without the wordmark.
  *
  * Inherits color via `currentColor` so it adapts to the surrounding text color.
  *
  * @param className - Extra classes applied to the `<svg>` element.
  */
-function Chai0Mark({ className }: { className?: string }) {
+function AppbuilderMark({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 44 48"
@@ -45,22 +45,22 @@ function Chai0Mark({ className }: { className?: string }) {
 }
 
 /**
- * The chai0 brand logo: the glyph mark plus an optional "chai0" wordmark.
+ * The Appbuilder brand logo: the glyph mark plus an optional "Appbuilder" wordmark.
  *
- * @param props - See {@link Chai0LogoProps}.
+ * @param props - See {@link AppbuilderLogoProps}.
  */
-export function Chai0Logo({
+export function AppbuilderLogo({
   className,
   showWordmark = true,
-}: Chai0LogoProps) {
+}: AppbuilderLogoProps) {
   return (
     <span className={cn("inline-flex items-center gap-2.5 text-foreground", className)}>
-      <Chai0Mark className="h-7 w-auto" />
+      <AppbuilderMark className="h-7 w-auto" />
       {showWordmark ? (
-        <span className="text-base font-semibold tracking-tight">chai0</span>
+        <span className="text-base font-semibold tracking-tight">Appbuilder</span>
       ) : null}
     </span>
   );
 }
 
-export { Chai0Mark };
+export { AppbuilderMark };
